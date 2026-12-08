@@ -1,8 +1,11 @@
+tip for myself: write blog posts like i'm writing them for my past self
+
 - how lazy pirate works in zeromq
     - is this too simple? it's just retries + create new sockets every time?
     - zeromq sockets are a finite state machine, so you need to recreate them
       sometimes
 - how i fixed my local latex setup
+    - addon: the font package fiasco for middleware'27 submission
 - docker hack for compiling for rpi
     - libzmq.so and all that
 - how to get started with senspot on multiple raspberry pis

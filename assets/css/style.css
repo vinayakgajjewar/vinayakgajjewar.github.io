@@ -1,12 +1,15 @@
 /* atkinson hyperlegible next + atkinson hyperlegible mono */
 /* @import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap'); */
 
+/* acm fonts (libertinus sans, libertinus serif, inconsolata) */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+
 body {
     max-width: 68ch;
     padding: 2ch;
     margin: auto;
     line-height: 1.5;
-    font-family: 'arial', sans-serif;
+    font-family: 'libertinus serif', serif;
 
     /* break long words at arbitrary points to prevent overflow */
     overflow-wrap: anywhere;
@@ -14,11 +17,11 @@ body {
     /* gray-90 */
     color: #1b1b1b;
 
-    letter-spacing: 0.2px;
+    /* letter-spacing: 0.2px; */
 }
 
 code {
-    font-family: 'courier new', monospace;
+    font-family: 'inconsolata', monospace;
     overflow-wrap: break-word;
     white-space: pre-wrap;
 }
@@ -30,7 +33,7 @@ h4,
 h5,
 h6 {
     line-height: 1.15;
-    /* font-family: 'times new roman', serif; */
+    font-family: 'libertinus sans', sans-serif;
 
     /* reset the letter spacing because TNR does not need it. */
     /* letter-spacing: 0px; */
