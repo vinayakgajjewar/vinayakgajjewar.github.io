@@ -1,39 +1,68 @@
 ---
-title: "My conference paper submission checklist"
+title: "My research paper submission checklist"
 date: 2026-12-07
 layout: post
 ---
 
 As a fourth-year PhD student, I have submitted quite a lot of conference papers
-by now (with varying degrees of success lol)
+by now (with varying degrees of success). Paper submission deadlines (at least
+in my lab) are unavoidably frantic and rushed, so I'm always looking for ways to
+reduce stress on me and my collaborators whenever I can.
 
-Whenever I forget to do something for a paper I'm working on, I add it to my
-checklist so that I never forget to do it again
+One useful thing I do is this: whenever I forget to do something for a paper I'm
+working on, I add it to a monotonically increasing checklist so that I never
+forget to do it again.
 
 It's good to have a checklist so that you don't have to worry about whether you
-did or didn't do some obscure thing that will get your paper desk-rejected
-
-Here is the current state of my checklist as of December 2026
-
-I've tried to order these by the order I do them
+did or didn't do some obscure thing that will get your paper desk-rejected.
+So in this blog post, I am going to provide a snapshot of my current paper
+submission checklist as of December 2026. I've tried to roughly order them in
+the order in which I typically cross them off for each paper submission.
 
 ## Writing checklist
 
 This section is all stuff pertaining to the actual content of the paper.
 
-- Make sure that the narrative of the paper comes through if you only look at
-  the figures and tables and their captions
-    - This is how most people "read" your paper, so you should make sure to
-      cater to those people
-    - This basically comes down to having a big "system architecture" diagram
-      and making sure that your terminology is consistent across the captions
-    - If the figures and tables don't tell a cohesive story, that usually means
-      there is some critical component of your research that is under-explained
+**Make sure that the narrative of the paper comes through if you only look at
+  the figures and tables and their captions.**
 
-**Read through the first paragraphs of each section and make sure the paper
+This is how most people "read" your paper, so you should make sure to cater to
+those people. This basically comes down to having a big "system architecture"
+diagram and making sure that your terminology is consistent across the captions.
+If the figures and tables don't tell a cohesive story, that usually means there
+is some critical component of your research that is under-explained.
+
+**Read through only the first paragraphs of each section and make sure the paper
 still makes sense.**
 
-When people skim a paper, they tend to pay the most attention to the paragraphs that appear at the start of each section so you s
+If you read only the first paragraphs of each section and it reads as disjoint,
+that is usually a symptom that your paper has some structural or flow issues
+that need to be resolved. You should also use this pass to make sure that your
+terminology is consistent throughout all the sections of your paper. It's pretty
+common to use different words to refer to the same thing, especially if you have
+collaborators working in different sections in parallel. For example, in my most
+recent submission, we used the terms "storage node" and "data node"
+interchangeably throughout the paper. This might not seem like an issue to you
+as the person who did the research, but it is very confusing for readers who are
+not as familiar with your work as you are.
+
+When people skim a paper, they tend to pay the most attention to the paragraphs
+that appear at the start of each section so you should write your paper such
+that each section has a section summary paragraph at the start that gives
+readers a broad-strokes preview of what to expect. Here's an example from
+section 5 of the seminal Borg paper from Google.
+
+People also use this summary paragraphs to decide which sections to read
+in-depth and which to simply skip over.
+
+*One of Borg's primary goals is to make efficient use of Google's fleet of
+machines, which represents a significant financial investment: increasing
+utilization by a few percentage points can save millions of dollars. This
+section discusses and evaluates some of the policies and techniques that Borg
+uses to do so.*
+
+This is a good example of a simple paragraph that provides a concise overview of
+the section that follows. Thye do not need to be very long!
 
 **Read through the first sentences of each paragraph within a section and makes
 sure that each section makes sense.**
@@ -69,7 +98,7 @@ black-and-white, so it is imperative that all the figures in your paper are
 understandable in black-and-white. This means that you should not rely solely on
 color to differentiate different bars or lines. If you are using Matplotlib to
 make a bar graph, for example, you can use the `hatch` parameter to fill each
-bar with a unique pattern. Below is a simple example of what I mean.
+bar with a unique pattern. Below is a simple example of this.
 
 ```python
 import matplotlib.pyplot as plt
@@ -86,7 +115,8 @@ This section is all stuff pertaining to the submission of the paper, not the con
 **Use `aspell` to spellcheck every word of your LaTeX source right before
 submitting.**
 
-`aspell` is a wonderful command-line utility that can be used to spellcheck LaTeX source files. You can install it via Homebrew like so:
+`aspell` is a wonderful command-line utility that can be used to spellcheck
+LaTeX source files. You can install it via Homebrew like so:
 
 ```bash
 brew install aspell
@@ -112,9 +142,9 @@ usually encode this as a `Makefile` rule as seen below.
 
 ```Makefile
 spellcheck:
-	for f in *.tex; do \
-		aspell --lang=en --mode=tex check "$$f"; \
-	done
+  for f in *.tex; do \
+    aspell --lang=en --mode=tex check "$$f"; \
+  done
 ```
 
 With this rule, you can just run `make spellcheck` and it will run `aspell` on
@@ -122,13 +152,13 @@ every `.tex` file in your source directory.
 
 - Use the `refcheck` package to make sure that all figures and tables are
   referred to at least once in the text
-    - You just do `\usepackage{refcheck}` somewhere in the preamble, and it will
-      insert `?` into the margins of the PDF output whenever you have a figure
-      or table that is not referenced in the text
+  - You just do `\usepackage{refcheck}` somewhere in the preamble, and it will
+    insert `?` into the margins of the PDF output whenever you have a figure or
+    table that is not referenced in the text
 - Ensure that all citations and references have resolved correctly in the final
   PDF
-    - You can do this by `Cmd F` searching for `??` which LaTeX will insert
-      anywhere that it cannot resolve a reference
+  - You can do this by `Cmd F` searching for `??` which LaTeX will insert
+    anywhere that it cannot resolve a reference
 
 **Read through every single word of the Call For Papers (CFP) and make sure you
 are doing everything you can to not get your paper desk-rejected.**
@@ -146,3 +176,15 @@ institution.
 In some cases, it's hard to perfectly anonymize your submission, though. Like
 what if your lab has some unique experimental testbed that nobody else has? In
 this case, just do what you can and ask your advisor(s) for guidance.
+
+## Conclusion
+
+I hope this was useful!
+
+It's a very good idea to maintain an ever-growing log of paper submission
+checklist items to reduce the stress and confusion associated with submitting a
+paper (usually there is enough of that already).
+
+Writing a paper is already hard enough so it's nice to be able to turn your
+brain off and cross items off a checklist instead of guessing and worrying that
+you forgot to do something essential.
